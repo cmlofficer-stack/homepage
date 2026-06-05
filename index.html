@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보험 설계사 | 당신의 인생을 설계합니다</title>
+    
+    <!-- 프리텐다드 폰트 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <!-- 폰트어썸 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 테일윈드 CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#1A2A3A',
+                            gold: '#D4AF37',
+                            light: '#F8F9FA',
+                            dark: '#111827'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 커스텀 애니메이션 및 스타일 지정 */
+        body { font-family: 'Pretendard', sans-serif; word-break: keep-all; }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(26, 42, 58, 0.9) 0%, rgba(26, 42, 58, 0.6) 100%);
+        }
+
+        /* 슬라이더 스크롤바 숨기기 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800 bg-white antialiased">
+
+    <!-- 상단 네비게이션 바 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white shadow-sm py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-brand-navy tracking-tight">
+                    Trusted<span class="text-brand-gold">Planner</span>
+                </a>
+                
+                <!-- 데스크탑 메뉴 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-brand-gold font-medium transition">About</a>
+                    <a href="#solution" class="text-gray-600 hover:text-brand-gold font-medium transition">Solution</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-brand-gold font-medium transition">Cases</a>
+                    <a href="#reviews" class="text-gray-600 hover:text-brand-gold font-medium transition">Reviews</a>
+                    <a href="#contact" class="bg-brand-navy text-white px-6 py-2.5 rounded-md font-semibold hover:bg-opacity-90 transition shadow-md">
+                        상담 예약
+                    </a>
+                </div>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-4 absolute w-full shadow-lg">
+            <div class="flex flex-col px-4 pt-2 pb-6 space-y-4">
+                <a href="#about" class="text-gray-600 font-medium py-2 border-b">About</a>
+                <a href="#solution" class="text-gray-600 font-medium py-2 border-b">Solution</a>
+                <a href="#portfolio" class="text-gray-600 font-medium py-2 border-b">Cases</a>
+                <a href="#reviews" class="text-gray-600 font-medium py-2 border-b">Reviews</a>
+                <a href="#contact" class="bg-brand-navy text-white text-center px-6 py-3 rounded-md font-semibold mt-4">
+                    상담 예약하기
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 (첫 화면) -->
+    <section id="hero" class="relative h-screen min-h-[600px] flex items-center bg-brand-navy">
+        <!-- 배경 이미지 제거, 단색 배경 적용 -->
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="max-w-3xl reveal active w-full lg:w-3/5">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-gold bg-opacity-20 text-brand-gold border border-brand-gold font-semibold text-sm mb-6">
+                        신뢰 기반 보험 컨설턴트
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                        보험이 아닌,<br>
+                        <span class="gradient-text">당신의 인생</span>을 설계합니다.
+                    </h1>
+                    <p class="text-lg md:text-2xl text-gray-300 mb-10 font-light leading-relaxed">
+                        단순한 상품 판매를 넘어,<br class="hidden md:block">
+                        불확실한 미래를 대비하는 가장 현실적인 방법을 제시합니다.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="bg-brand-gold text-white text-center px-8 py-4 rounded-md font-bold text-lg hover:bg-yellow-600 transition shadow-lg">
+                            무료 보장분석 진단 받기
+                        </a>
+                        <a href="#contact" class="bg-white text-brand-navy text-center px-8 py-4 rounded-md font-bold text-lg hover:bg-gray-100 transition border border-transparent">
+                            상담 예약하기
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 블루리본 이미지 영역 -->
+                <div class="hidden lg:block w-full lg:w-2/5 reveal active flex justify-center lg:justify-end mt-12 lg:mt-0">
+                     <img src="image_9af89e.jpg" alt="블루리본 인증" class="max-w-xs md:max-w-sm rounded-lg object-contain bg-white/5 p-4 mix-blend-screen" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 컨설턴트 소개 섹션 -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- 프로필 이미지 -->
+                <div class="w-full lg:w-5/12 reveal">
+                    <div class="relative">
+                        <a href='https://ifh.cc/v-tL5rrZ' target='_blank' class="block"><img src='https://i.ifh.cc/tL5rrZ.jpg' border='0' alt="컨설턴트 프로필" class="rounded-2xl shadow-soft w-full object-cover"></a>
+                        <div class="absolute -bottom-6 -right-6 bg-brand-navy text-white p-6 rounded-xl shadow-xl hidden md:block">
+                            <p class="font-bold text-xl mb-1">박루아 LP</p>
+                            <p class="text-brand-gold text-sm">수석 설계사</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 컨설턴트 정보 -->
+                <div class="w-full lg:w-7/12 reveal delay-100">
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+                        "상품을 파는 것이 아니라,<br>고객의 리스크를 줄이는 것이 목표입니다"
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        금융 환경은 복잡하고 미래는 불확실합니다. 저는 고객님의 현재 상황을 객관적으로 진단하고, 꼭 필요한 보장과 자산 증식 방안만을 제안하여 흔들림 없는 삶의 기반을 만들어 드립니다.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-brand-light p-5 rounded-xl border border-gray-100">
+                            <div class="text-brand-gold text-2xl mb-3"><i class="fas fa-award"></i></div>
+                            <h3 class="font-bold text-lg text-brand-navy mb-2">주요 이력</h3>
+                            <ul class="text-gray-600 space-y-1 text-sm">
+                                <li>• 전) OO손보 수석 팀장</li>
+                                <li>• 국가공인 재무설계사(AFPK)</li>
+                                <li>• 기업 임직원 재무교육 전문 강사</li>
+                            </ul>
+                        </div>
+                        <div class="bg-brand-light p-5 rounded-xl border border-gray-100">
+                            <div class="text-brand-gold text-2xl mb-3"><i class="fas fa-briefcase"></i></div>
+                            <h3 class="font-bold text-lg text-brand-navy mb-2">전문 분야</h3>
+                            <ul class="text-gray-600 space-y-1 text-sm">
+                                <li>• 기가입 보장 분석 및 리모델링</li>
+                                <li>• 생애주기 맞춤 자산관리</li>
+                                <li>• 법인/단체보험 및 CEO 플랜</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 수치 통계 영역 -->
+                    <div class="grid grid-cols-3 gap-4 border-t pt-8">
+                        <div class="text-center">
+                            <p class="text-3xl md:text-4xl font-bold text-brand-navy mb-1"><span class="counter" data-target="1000">0</span>+</p>
+                            <p class="text-sm text-gray-500 font-medium">누적 상담 고객</p>
+                        </div>
+                        <div class="text-center border-l border-r border-gray-200">
+                            <p class="text-3xl md:text-4xl font-bold text-brand-navy mb-1"><span class="counter" data-target="95">0</span>%</p>
+                            <p class="text-sm text-gray-500 font-medium">고객 계약 유지율</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl md:text-4xl font-bold text-brand-navy mb-1"><span class="counter" data-target="4.8" data-decimal="1">0.0</span></p>
+                            <p class="text-sm text-gray-500 font-medium">고객 만족도 (5.0)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 솔루션 섹션 -->
+    <section id="solution" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Financial Solution</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-navy">고객 맞춤형 컨설팅 서비스</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">개인과 기업의 각기 다른 상황에 맞춰 최적화된 재무 및 리스크 관리 솔루션을 제공합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 개인 고객 (B2C) 카드 -->
+                <div class="bg-white rounded-2xl shadow-soft p-8 md:p-10 reveal border-t-4 border-brand-navy transition-transform hover:-translate-y-2 duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 bg-brand-navy bg-opacity-10 rounded-full flex items-center justify-center text-brand-navy text-2xl mr-4">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-brand-navy">개인 고객 (B2C)</h4>
+                            <p class="text-gray-500 text-sm mt-1">나와 가족을 위한 완벽한 방어막</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h5 class="font-bold text-gray-800 mb-4 border-b pb-2">주요 서비스</h5>
+                        <ul class="space-y-3">
+                            <li class="flex items-start"><i class="fas fa-check text-brand-gold mt-1 mr-3"></i><span class="text-gray-700"><strong>보장 분석:</strong> 현재 가입된 보험의 중복/누수 진단</span></li>
+                            <li class="flex items-start"><i class="fas fa-check text-brand-gold mt-1 mr-3"></i><span class="text-gray-700"><strong>보험 리모델링:</strong> 불필요한 비용 절감 및 핵심 보장 강화</span></li>
+                            <li class="flex items-start"><i class="fas fa-check text-brand-gold mt-1 mr-3"></i><span class="text-gray-700"><strong>생애주기 맞춤 설계:</strong> 결혼, 출산, 은퇴 등 라이프사이클 반영</span></li>
+                            <li class="flex items-start"><i class="fas fa-check text-brand-gold mt-1 mr-3"></i><span class="text-gray-700"><strong>노후/연금 설계:</strong> 안정적인 은퇴 생활을 위한 자산 플랜</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-5">
+                        <h5 class="font-bold text-brand-navy mb-2 flex items-center"><i class="fas fa-chart-line mr-2"></i>기대 효과</h5>
+                        <p class="text-gray-700 text-sm">월 평균 <strong>15% 이상의 불필요한 보험료 절감</strong> 및 중대 질병 발병 시 <strong>필요 보장 자산 2배 이상 확보</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- 기업 고객 (B2B) 카드 -->
+                <div class="bg-white rounded-2xl shadow-soft p-8 md:p-10 reveal delay-100 border-t-4 border-brand-gold transition-transform hover:-translate-y-2 duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 bg-brand-gold bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-2xl mr-4">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-brand-navy">기업 고객 (B2B)</h4>
+                            <p class="text-gray-500 text-sm mt-1">기업의 안정과 임직원의 행복</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h5 class="font-bold text-gray-800 mb-4 border-b pb-2">주요 서비스</h5>
+                        <ul class="space-y-3">
+                            <li class="flex items-start"><i class="fas fa-check text-brand-navy mt-1 mr-3"></i><span class="text-gray-700"><strong>단체보험 설계:</strong> 기업 규모와 예산에 맞춘 최적의 보장 구성</span></li>
+                            <li class="flex items-start"><i class="fas fa-check text-brand-navy mt-1 mr-3"></i><span class="text-gray-700"><strong>임직원 복지 컨설팅:</strong> 퇴직연금 및 사내 복지 기금 운용 자문</span></li>
+                            <li class="flex items-start"><i class="fas fa-check text-brand-navy mt-1 mr-3"></i><span class="text-gray-700"><strong>기업 리스크 관리:</strong> 핵심 인력(CEO) 공백 대비 및 상속/증여 플랜</span></li>
+                            <li class="flex items-start"><i class="fas fa-check text-brand-navy mt-1 mr-3"></i><span class="text-gray-700"><strong>재무 교육 강의:</strong> 임직원 대상 자산관리 및 금융 지식 세미나</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-lg p-5">
+                        <h5 class="font-bold text-yellow-800 mb-2 flex items-center"><i class="fas fa-arrow-trend-up mr-2"></i>기대 효과</h5>
+                        <p class="text-gray-700 text-sm">효율적인 복지 시스템 도입으로 <strong>직원 만족도 증가 및 이직률 감소</strong>, 체계적인 법인 리스크 방어.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 사례 섹션 -->
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Portfolio & Clients</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-navy">증명된 변화의 결과</h3>
+            </div>
+
+            <!-- 파트너사 로고 -->
+            <div class="mb-16 reveal">
+                <p class="text-center text-sm text-gray-400 mb-6 font-semibold uppercase tracking-wider">함께 성장하는 파트너</p>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale">
+                    <img src="https://placehold.co/120x40/ffffff/111827?text=Company+A" alt="로고" class="h-8 md:h-10 object-contain">
+                    <img src="https://placehold.co/120x40/ffffff/111827?text=Tech+Firm" alt="로고" class="h-8 md:h-10 object-contain">
+                    <img src="https://placehold.co/120x40/ffffff/111827?text=Global+Corp" alt="로고" class="h-8 md:h-10 object-contain">
+                    <img src="https://placehold.co/120x40/ffffff/111827?text=Startup+Inc" alt="로고" class="h-8 md:h-10 object-contain">
+                    <img src="https://placehold.co/120x40/ffffff/111827?text=Hospital" alt="로고" class="h-8 md:h-10 object-contain">
+                </div>
+            </div>
+
+            <!-- 비포 & 애프터 사례 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 사례 1 (개인) -->
+                <div class="bg-brand-light rounded-xl overflow-hidden reveal">
+                    <div class="p-6 border-b border-gray-200">
+                        <span class="inline-block bg-brand-navy text-white text-xs px-2 py-1 rounded mb-3">개인 리모델링 사례</span>
+                        <h4 class="text-xl font-bold text-brand-navy">40대 외벌이 가장의 보장 재설계</h4>
+                    </div>
+                    <div class="flex flex-col sm:flex-row p-6 gap-4">
+                        <div class="flex-1 bg-white p-4 rounded shadow-sm border border-red-100">
+                            <p class="text-red-500 font-bold mb-2"><i class="fas fa-times-circle mr-1"></i> Before</p>
+                            <p class="text-sm text-gray-600 mb-1">• 월 보험료: 120만원</p>
+                            <p class="text-sm text-gray-600 mb-1">• 갱신형 위주로 향후 폭탄 예상</p>
+                            <p class="text-sm text-gray-600">• 중대질병 진단비 턱없이 부족</p>
+                        </div>
+                        <div class="flex items-center justify-center text-gray-400 rotate-90 sm:rotate-0">
+                            <i class="fas fa-arrow-right text-xl"></i>
+                        </div>
+                        <div class="flex-1 bg-white p-4 rounded shadow-sm border border-green-100">
+                            <p class="text-green-600 font-bold mb-2"><i class="fas fa-check-circle mr-1"></i> After</p>
+                            <p class="text-sm text-gray-600 mb-1">• 월 보험료: <span class="font-bold text-brand-navy">85만원 (↓35만)</span></p>
+                            <p class="text-sm text-gray-600 mb-1">• 비갱신형 전환으로 고정 지출</p>
+                            <p class="text-sm text-gray-600">• 3대 진단비 5천만원 확보</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 사례 2 (기업) -->
+                <div class="bg-brand-light rounded-xl overflow-hidden reveal delay-100">
+                    <div class="p-6 border-b border-gray-200">
+                        <span class="inline-block bg-brand-gold text-white text-xs px-2 py-1 rounded mb-3">기업 컨설팅 사례</span>
+                        <h4 class="text-xl font-bold text-brand-navy">IT 중소기업 임직원 단체보험 도입</h4>
+                    </div>
+                    <div class="flex flex-col sm:flex-row p-6 gap-4">
+                        <div class="flex-1 bg-white p-4 rounded shadow-sm border border-red-100">
+                            <p class="text-red-500 font-bold mb-2"><i class="fas fa-times-circle mr-1"></i> Before</p>
+                            <p class="text-sm text-gray-600 mb-1">• 임직원 50명, 복지 제도 미비</p>
+                            <p class="text-sm text-gray-600 mb-1">• 산재 외 업무상 상해 대비 없음</p>
+                            <p class="text-sm text-gray-600">• 이직률 증가로 인한 리스크</p>
+                        </div>
+                        <div class="flex items-center justify-center text-gray-400 rotate-90 sm:rotate-0">
+                            <i class="fas fa-arrow-right text-xl"></i>
+                        </div>
+                        <div class="flex-1 bg-white p-4 rounded shadow-sm border border-green-100">
+                            <p class="text-green-600 font-bold mb-2"><i class="fas fa-check-circle mr-1"></i> After</p>
+                            <p class="text-sm text-gray-600 mb-1">• 1인당 월 3만원으로 플랜 구축</p>
+                            <p class="text-sm text-gray-600 mb-1">• 업무 외 상해/질병까지 보장</p>
+                            <p class="text-sm text-gray-600">• 채용 공고 시 복지혜택 강조</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 후기 섹션 -->
+    <section id="reviews" class="py-24 bg-brand-navy relative overflow-hidden">
+        <!-- 배경 패턴 -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Testimonials</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-white">고객이 직접 말하는 진정한 가치</h3>
+            </div>
+
+            <!-- 후기 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 후기 1 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg reveal">
+                    <div class="flex text-brand-gold mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-3">"보험료는 줄고 보장은 더 좋아졌어요"</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">
+                        "지인에게 가입해서 뭐가 뭔지 모르고 돈만 내고 있었는데, 하나하나 분석해서 그림으로 보여주시니 이해가 쏙쏙 되었습니다. 해지할 것과 유지할 것을 명확히 구분해주셔서 월 지출을 크게 줄였습니다."
+                    </p>
+                    <div class="flex items-center mt-auto">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 mr-3">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">이OO 고객님 (30대, 직장인)</p>
+                            <p class="text-xs text-gray-500">기존 보장 분석 및 리모델링</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 후기 2 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg reveal delay-100">
+                    <div class="flex text-brand-gold mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-3">"직원 만족도가 확실히 올라갔습니다"</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">
+                        "회사 예산에 한계가 있어 고민이 많았는데, 합리적인 비용으로 단체보험을 설계해주셨습니다. 최근 직원이 다쳤을 때 보상 청구까지 밀착 관리해주셔서 직원도, 회사도 큰 도움을 받았습니다."
+                    </p>
+                    <div class="flex items-center mt-auto">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 mr-3">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">김OO 대표님 (제조업)</p>
+                            <p class="text-xs text-gray-500">법인 단체보험 및 리스크 관리</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 후기 3 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg reveal delay-200">
+                    <div class="flex text-brand-gold mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-3">"막막했던 은퇴 준비, 길이 보입니다"</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 italic">
+                        "국민연금만 바라보고 있다가 불안해서 상담을 받았습니다. 제 자산 현황을 바탕으로 연금저축과 IRP를 어떻게 굴려야 하는지 명쾌하게 시뮬레이션 해주셔서 마음이 든든합니다."
+                    </p>
+                    <div class="flex items-center mt-auto">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 mr-3">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">박OO 고객님 (50대, 자영업)</p>
+                            <p class="text-xs text-gray-500">은퇴/노후 자산 설계</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 미디어 및 인사이트 섹션 -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Insights & Media</h2>
+                    <h3 class="text-3xl font-bold text-brand-navy">전문가가 전하는 금융 지식</h3>
+                </div>
+                <a href="#" class="hidden md:inline-flex text-brand-navy font-bold hover:text-brand-gold transition items-center">
+                    블로그 바로가기 <i class="fas fa-chevron-right text-sm ml-1"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 블로그 게시물 1 -->
+                <a href="#" class="group block reveal">
+                    <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                        <img src="https://placehold.co/600x400/f1f5f9/1e293b?text=Blog+Thumbnail" alt="블로그 썸네일" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 left-3 bg-brand-navy text-white text-xs px-2 py-1 rounded">보험 꿀팁</div>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 group-hover:text-brand-gold transition mb-2">실손의료보험 4세대 전환, 무조건 해야 할까?</h4>
+                    <p class="text-sm text-gray-500 mb-2">기존 가입자의 건강 상태와 병원 이용 빈도에 따른 객관적인 전환 유불리 분석 가이드라인을 제시합니다.</p>
+                    <span class="text-xs text-gray-400">2023. 10. 15</span>
+                </a>
+                
+                <!-- 유튜브 영상 게시물 -->
+                <a href="#" class="group block reveal delay-100">
+                    <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                        <img src="https://placehold.co/600x400/f1f5f9/1e293b?text=Youtube+Thumbnail" alt="유튜브 썸네일" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-20 group-hover:bg-opacity-10 transition">
+                            <i class="fab fa-youtube text-4xl text-white opacity-80 group-hover:text-red-500 group-hover:opacity-100 transition"></i>
+                        </div>
+                        <div class="absolute top-3 left-3 bg-red-600 text-white text-xs px-2 py-1 rounded">유튜브 영상</div>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 group-hover:text-brand-gold transition mb-2">[영상] 사회초년생이 절대 가입하면 안 되는 보험 3가지</h4>
+                    <p class="text-sm text-gray-500 mb-2">첫 월급 타고 유혹에 빠지기 쉬운 불필요한 보험 상품들을 정리하고 올바른 첫 단추 끼우는 법을 알아봅니다.</p>
+                    <span class="text-xs text-gray-400">2023. 10. 02</span>
+                </a>
+
+                <!-- 다운로드 카드 -->
+                <div class="bg-brand-light border border-gray-200 rounded-xl p-8 flex flex-col items-center justify-center text-center reveal delay-200 h-full">
+                    <i class="fas fa-file-pdf text-4xl text-gray-400 mb-4"></i>
+                    <h4 class="font-bold text-lg text-brand-navy mb-2">무료 재무 진단 리포트 샘플</h4>
+                    <p class="text-sm text-gray-500 mb-6">컨설팅 진행 시 제공되는 전문 분석 리포트의 형식을 미리 확인해 보세요.</p>
+                    <a href="#" class="border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-6 py-2 rounded-full text-sm font-bold transition flex items-center">
+                        <i class="fas fa-download mr-2"></i> PDF 다운로드
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                 <a href="#" class="inline-flex text-brand-navy font-bold hover:text-brand-gold transition items-center">
+                    모든 콘텐츠 보기 <i class="fas fa-chevron-right text-sm ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문의 및 상담 예약 섹션 -->
+    <section id="contact" class="py-24 bg-brand-navy text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- 텍스트 영역 -->
+                <div class="w-full lg:w-5/12 reveal">
+                    <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Contact Us</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">지금 점검하지 않으면,<br>미래 비용이 더 커집니다.</h3>
+                    <p class="text-gray-300 text-lg mb-10 leading-relaxed">
+                        간단한 정보를 남겨주시면, 일정을 조율하여 객관적이고 투명한 1:1 맞춤 컨설팅을 진행해 드립니다. 상담은 온/오프라인 모두 가능합니다.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-xl mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">직통 전화</p>
+                                <p class="text-lg font-bold">010-1234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-xl mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">이메일</p>
+                                <p class="text-lg font-bold">consult@trustedplanner.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-black text-xl mr-4 shadow-lg">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">카카오톡 오픈채팅</p>
+                                <a href="#" class="text-lg font-bold text-yellow-400 hover:underline">@보험설계사_박루아</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 입력 폼 영역 -->
+                <div class="w-full lg:w-7/12 reveal delay-100">
+                    <div class="bg-white text-gray-800 rounded-2xl p-8 shadow-2xl relative" id="form-container">
+                        <h4 class="text-2xl font-bold text-brand-navy mb-6 border-b pb-4">상담 신청하기</h4>
+                        <form id="contact-form" onsubmit="submitForm(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">이름 / 직급(기업)</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition" placeholder="홍길동">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">연락처</label>
+                                    <input type="tel" required class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition" placeholder="010-0000-0000">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">상담 목적 (선택)</label>
+                                    <select class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition text-gray-600">
+                                        <option>기존 보험 점검 및 리모델링</option>
+                                        <option>신규 보험 가입 문의</option>
+                                        <option>노후/은퇴 연금 설계</option>
+                                        <option>기업 단체보험/법인 플랜</option>
+                                        <option>기타 재무 상담</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">나이 (개인)</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition" placeholder="예: 35세">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm font-bold text-gray-700 mb-2">현재 보험 가입 여부</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="insurance" class="w-4 h-4 text-brand-navy focus:ring-brand-navy" checked>
+                                        <span class="ml-2 text-sm">가입되어 있음 (점검 필요)</span>
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="insurance" class="w-4 h-4 text-brand-navy focus:ring-brand-navy">
+                                        <span class="ml-2 text-sm">가입 없음 (신규)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-sm font-bold text-gray-700 mb-2">문의 내용 및 희망 일정</label>
+                                <textarea rows="3" class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition resize-none" placeholder="궁금하신 내용이나 원하시는 상담 시간대를 남겨주세요."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-navy text-white font-bold text-lg py-4 rounded-md hover:bg-opacity-90 transition shadow-lg">
+                                무료 상담 신청하기
+                            </button>
+                            <p class="text-xs text-center text-gray-500 mt-4"><i class="fas fa-lock mr-1"></i> 남겨주신 정보는 상담 목적으로만 안전하게 사용됩니다.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 (하단 영역) -->
+    <footer class="bg-[#111827] text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b border-gray-800 pb-8 mb-8">
+                <div class="text-2xl font-bold text-white tracking-tight mb-4 md:mb-0">
+                    Trusted<span class="text-brand-gold">Planner</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fas fa-comment text-xl"></i></a> <!-- 카카오톡 아이콘 대체 -->
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-blogger text-xl"></i></a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div>
+                    <p class="mb-2">상호명: 경인사업본부 | 대표: 박루아</p>
+                    <p class="mb-2">주소: 서울특별시 중구 소월로 000, 00타워 5층</p>
+                    <p>등록번호: 00000000000</p>
+                </div>
+                <div class="md:text-right">
+                    <p class="mb-2">본 웹사이트의 모든 콘텐츠는 법적 보호를 받습니다.</p>
+                    <!-- 맞춤 지침에 따른 저작권 문구 수정 -->
+                    <p>© 2026 LUA Insurance Adjusting. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 플로팅 액션 버튼 (카카오톡 상담) -->
+    <a href="#contact" class="fixed bottom-6 right-6 z-50 bg-yellow-400 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform duration-300">
+        <i class="fas fa-comment text-black text-2xl"></i>
+    </a>
+
+    <script>
+        // 폼 제출 핸들러 (기본 동작을 막고 얼럿 창 대신 성공 메시지 UI를 보여줍니다)
+        function submitForm(event) {
+            event.preventDefault();
+            const container = document.getElementById('form-container');
+            container.innerHTML = `
+                <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-4xl mb-6 shadow-sm">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-brand-navy mb-2">상담 신청이 완료되었습니다!</h4>
+                    <p class="text-gray-600 mb-8">남겨주신 연락처로 24시간 내에<br>담당자가 연락드리겠습니다.</p>
+                    <button onclick="location.reload()" class="border-2 border-brand-navy text-brand-navy px-8 py-2 rounded-md font-bold hover:bg-gray-50 transition">
+                        확인
+                    </button>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 모바일 메뉴 토글 스크립트
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                const icon = btn.querySelector('i');
+                if(menu.classList.contains('hidden')){
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+
+            // 링크 클릭 시 모바일 메뉴 닫기
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+                });
+            });
+
+            // 스크롤 시 네비게이션 바 스타일 변경
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md', 'bg-white', 'py-3');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.remove('shadow-md', 'py-3');
+                    navbar.classList.add('py-4');
+                }
+            });
+
+            // 섹션 등장(Reveal) 애니메이션 처리
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // 한 번만 애니메이션 실행
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 숫자 카운팅 애니메이션 처리
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const isDecimal = counter.hasAttribute('data-decimal');
+                    const duration = 2000; // ms 단위
+                    const frameRate = 1000 / 60;
+                    const totalFrames = Math.round(duration / frameRate);
+                    let frame = 0;
+
+                    const count = () => {
+                        frame++;
+                        const progress = frame / totalFrames;
+                        // 점점 느려지는 효과(easeOutQuart) 적용
+                        const easeProgress = 1 - Math.pow(1 - progress, 4);
+                        const current = target * easeProgress;
+
+                        if (frame < totalFrames) {
+                            counter.innerText = isDecimal ? current.toFixed(1) : Math.round(current);
+                            requestAnimationFrame(count);
+                        } else {
+                            counter.innerText = isDecimal ? target.toFixed(1) : target;
+                        }
+                    };
+                    count();
+                });
+            };
+
+            const statsSection = document.querySelector('.grid-cols-3'); // 통계 영역 컨테이너 선택
+            if(statsSection) {
+                const statsObserver = new IntersectionObserver((entries) => {
+                    if(entries[0].isIntersecting && !hasCounted) {
+                        animateCounters();
+                        hasCounted = true;
+                    }
+                }, { threshold: 0.5 });
+                statsObserver.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>
