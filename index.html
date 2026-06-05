@@ -118,8 +118,6 @@
 
     <!-- 히어로 섹션 (첫 화면) -->
     <section id="hero" class="relative h-screen min-h-[600px] flex items-center bg-brand-navy">
-        <!-- 배경 이미지 제거, 단색 배경 적용 -->
-
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
             <div class="flex flex-col lg:flex-row items-center justify-between">
                 <div class="max-w-3xl reveal active w-full lg:w-3/5">
@@ -140,7 +138,7 @@
                             무료 보장분석 진단 받기
                         </a>
                         <a href="#contact" class="bg-white text-brand-navy text-center px-8 py-4 rounded-md font-bold text-lg hover:bg-gray-100 transition border border-transparent">
-                            상담 예약하기
+                            상담 안내보기
                         </a>
                     </div>
                 </div>
@@ -496,106 +494,42 @@
         </div>
     </section>
 
-    <!-- 문의 및 상담 예약 섹션 -->
-    <section id="contact" class="py-24 bg-brand-navy text-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row gap-16">
-                <!-- 텍스트 영역 -->
-                <div class="w-full lg:w-5/12 reveal">
-                    <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Contact Us</h2>
-                    <h3 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">지금 점검하지 않으면,<br>미래 비용이 더 커집니다.</h3>
-                    <p class="text-gray-300 text-lg mb-10 leading-relaxed">
-                        간단한 정보를 남겨주시면, 일정을 조율하여 객관적이고 투명한 1:1 맞춤 컨설팅을 진행해 드립니다. 상담은 온/오프라인 모두 가능합니다.
-                    </p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-center">
-                            <div class="w-12 h-12 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-xl mr-4">
-                                <i class="fas fa-phone-alt"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-400">직통 전화</p>
-                                <p class="text-lg font-bold">010-1234-5678</p>
-                            </div>
+    <!-- 문의 및 연락처 안내 섹션 (입력창 제거됨) -->
+    <section id="contact" class="py-24 bg-brand-navy text-white relative text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col items-center">
+                <h2 class="text-brand-gold font-bold tracking-wider text-sm mb-2 uppercase">Contact Us</h2>
+                <h3 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">지금 점검하지 않으면,<br>미래 비용이 더 커집니다.</h3>
+                <p class="text-gray-300 text-lg mb-10 leading-relaxed max-w-2xl mx-auto">
+                    아래 연락처로 편하게 문의해 주시면, 일정을 조율하여 객관적이고 투명한 1:1 맞춤 컨설팅을 진행해 드립니다. 상담은 온/오프라인 모두 가능합니다.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-6">
+                    <!-- 직통 전화 -->
+                    <div class="bg-white bg-opacity-5 p-8 rounded-2xl flex flex-col items-center hover:bg-opacity-10 transition">
+                        <div class="w-16 h-16 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-2xl mb-4">
+                            <i class="fas fa-phone-alt"></i>
                         </div>
-                        <div class="flex items-center">
-                            <div class="w-12 h-12 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-xl mr-4">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-400">이메일</p>
-                                <p class="text-lg font-bold">consult@trustedplanner.com</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center">
-                            <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-black text-xl mr-4 shadow-lg">
-                                <i class="fas fa-comment"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-400">카카오톡 오픈채팅</p>
-                                <a href="#" class="text-lg font-bold text-yellow-400 hover:underline">@보험설계사_박루아</a>
-                            </div>
-                        </div>
+                        <p class="text-sm text-gray-400 mb-2">직통 전화</p>
+                        <p class="text-xl font-bold">010-1234-5678</p>
                     </div>
-                </div>
-
-                <!-- 입력 폼 영역 -->
-                <div class="w-full lg:w-7/12 reveal delay-100">
-                    <div class="bg-white text-gray-800 rounded-2xl p-8 shadow-2xl relative" id="form-container">
-                        <h4 class="text-2xl font-bold text-brand-navy mb-6 border-b pb-4">상담 신청하기</h4>
-                        <form id="contact-form" onsubmit="submitForm(event)">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">이름 / 직급(기업)</label>
-                                    <input type="text" required class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition" placeholder="홍길동">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">연락처</label>
-                                    <input type="tel" required class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition" placeholder="010-0000-0000">
-                                </div>
-                            </div>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">상담 목적 (선택)</label>
-                                    <select class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition text-gray-600">
-                                        <option>기존 보험 점검 및 리모델링</option>
-                                        <option>신규 보험 가입 문의</option>
-                                        <option>노후/은퇴 연금 설계</option>
-                                        <option>기업 단체보험/법인 플랜</option>
-                                        <option>기타 재무 상담</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">나이 (개인)</label>
-                                    <input type="text" class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition" placeholder="예: 35세">
-                                </div>
-                            </div>
-
-                            <div class="mb-6">
-                                <label class="block text-sm font-bold text-gray-700 mb-2">현재 보험 가입 여부</label>
-                                <div class="flex gap-4">
-                                    <label class="flex items-center cursor-pointer">
-                                        <input type="radio" name="insurance" class="w-4 h-4 text-brand-navy focus:ring-brand-navy" checked>
-                                        <span class="ml-2 text-sm">가입되어 있음 (점검 필요)</span>
-                                    </label>
-                                    <label class="flex items-center cursor-pointer">
-                                        <input type="radio" name="insurance" class="w-4 h-4 text-brand-navy focus:ring-brand-navy">
-                                        <span class="ml-2 text-sm">가입 없음 (신규)</span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="mb-8">
-                                <label class="block text-sm font-bold text-gray-700 mb-2">문의 내용 및 희망 일정</label>
-                                <textarea rows="3" class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition resize-none" placeholder="궁금하신 내용이나 원하시는 상담 시간대를 남겨주세요."></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full bg-brand-navy text-white font-bold text-lg py-4 rounded-md hover:bg-opacity-90 transition shadow-lg">
-                                무료 상담 신청하기
-                            </button>
-                            <p class="text-xs text-center text-gray-500 mt-4"><i class="fas fa-lock mr-1"></i> 남겨주신 정보는 상담 목적으로만 안전하게 사용됩니다.</p>
-                        </form>
+                    
+                    <!-- 이메일 -->
+                    <div class="bg-white bg-opacity-5 p-8 rounded-2xl flex flex-col items-center hover:bg-opacity-10 transition">
+                        <div class="w-16 h-16 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-brand-gold text-2xl mb-4">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-2">이메일</p>
+                        <p class="text-xl font-bold">consult@trustedplanner.com</p>
+                    </div>
+                    
+                    <!-- 카카오톡 -->
+                    <div class="bg-white bg-opacity-5 p-8 rounded-2xl flex flex-col items-center hover:bg-opacity-10 transition">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-black text-2xl mb-4 shadow-lg">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-2">카카오톡 오픈채팅</p>
+                        <a href="#" class="text-xl font-bold text-yellow-400 hover:underline">@박루아_컨설턴트</a>
                     </div>
                 </div>
             </div>
@@ -612,7 +546,7 @@
                 <div class="flex space-x-6">
                     <a href="#" class="hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
                     <a href="#" class="hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
-                    <a href="#" class="hover:text-white transition"><i class="fas fa-comment text-xl"></i></a> <!-- 카카오톡 아이콘 대체 -->
+                    <a href="#" class="hover:text-white transition"><i class="fas fa-comment text-xl"></i></a>
                     <a href="#" class="hover:text-white transition"><i class="fab fa-blogger text-xl"></i></a>
                 </div>
             </div>
@@ -624,7 +558,6 @@
                 </div>
                 <div class="md:text-right">
                     <p class="mb-2">본 웹사이트의 모든 콘텐츠는 법적 보호를 받습니다.</p>
-                    <!-- 맞춤 지침에 따른 저작권 문구 수정 -->
                     <p>© 2026 LUA Insurance Adjusting. All Rights Reserved.</p>
                 </div>
             </div>
@@ -637,24 +570,6 @@
     </a>
 
     <script>
-        // 폼 제출 핸들러 (기본 동작을 막고 얼럿 창 대신 성공 메시지 UI를 보여줍니다)
-        function submitForm(event) {
-            event.preventDefault();
-            const container = document.getElementById('form-container');
-            container.innerHTML = `
-                <div class="h-full flex flex-col items-center justify-center text-center py-16">
-                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-4xl mb-6 shadow-sm">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold text-brand-navy mb-2">상담 신청이 완료되었습니다!</h4>
-                    <p class="text-gray-600 mb-8">남겨주신 연락처로 24시간 내에<br>담당자가 연락드리겠습니다.</p>
-                    <button onclick="location.reload()" class="border-2 border-brand-navy text-brand-navy px-8 py-2 rounded-md font-bold hover:bg-gray-50 transition">
-                        확인
-                    </button>
-                </div>
-            `;
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
             // 모바일 메뉴 토글 스크립트
             const btn = document.getElementById('mobile-menu-btn');
@@ -726,7 +641,6 @@
                     const count = () => {
                         frame++;
                         const progress = frame / totalFrames;
-                        // 점점 느려지는 효과(easeOutQuart) 적용
                         const easeProgress = 1 - Math.pow(1 - progress, 4);
                         const current = target * easeProgress;
 
@@ -741,7 +655,7 @@
                 });
             };
 
-            const statsSection = document.querySelector('.grid-cols-3'); // 통계 영역 컨테이너 선택
+            const statsSection = document.querySelector('.grid-cols-3'); 
             if(statsSection) {
                 const statsObserver = new IntersectionObserver((entries) => {
                     if(entries[0].isIntersecting && !hasCounted) {
