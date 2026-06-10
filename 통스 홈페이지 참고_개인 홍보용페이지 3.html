@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUA Consulting | 금융과 보험의 모든 것</title>
+    <!-- 웹 폰트 적용 (프리텐다드 - 토스와 동일한 느낌의 폰트) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --toss-blue: #3182f6;
+            --toss-blue-hover: #1b64da;
+            --toss-black: #191f28;
+            --toss-gray-dark: #333d4b;
+            --toss-gray: #4e5968;
+            --toss-gray-light: #8b95a1;
+            --toss-bg-gray: #f9fafb;
+            --toss-border: #f2f4f6;
+            --toss-white: #ffffff;
+            --toss-red: #f04452;
+            --toss-green: #31a46c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            word-break: keep-all;
+        }
+
+        body {
+            color: var(--toss-black);
+            background-color: var(--toss-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul { list-style: none; }
+
+        /* 공통 버튼 스타일 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--toss-blue);
+            color: var(--toss-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--toss-blue-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--toss-border);
+            color: var(--toss-gray-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e8eb;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1140px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--toss-black);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--toss-gray);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--toss-black);
+        }
+
+        .header-btn {
+            padding: 10px 16px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        .hero {
+            padding: 200px 20px 140px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            color: var(--toss-black);
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: var(--toss-gray);
+            margin-bottom: 48px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .section {
+            padding: 140px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section.bg-gray {
+            background-color: var(--toss-bg-gray);
+        }
+
+        .section-inner {
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .section-inner.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-box {
+            flex: 1;
+        }
+
+        .text-box h2 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.4;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .text-box p {
+            font-size: 18px;
+            color: var(--toss-gray);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .visual-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .mockup-phone {
+            width: 320px;
+            height: 640px;
+            background-color: var(--toss-white);
+            border-radius: 42px;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.08);
+            border: 10px solid var(--toss-border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mockup-header {
+            padding: 30px 24px 10px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .mockup-body {
+            padding: 10px 24px 24px;
+            flex: 1;
+            background-color: var(--toss-bg-gray);
+        }
+
+        .ui-card {
+            background: var(--toss-white);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .ui-card-title {
+            font-size: 13px;
+            color: var(--toss-gray-light);
+            margin-bottom: 4px;
+        }
+
+        .ui-card-value {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .text-red { color: var(--toss-red); }
+        .text-green { color: var(--toss-green); }
+        .text-blue { color: var(--toss-blue); }
+
+        /* Floating UI Cards for B2B Section */
+        .floating-cards {
+            position: relative;
+            width: 360px;
+            height: 400px;
+        }
+
+        .float-card {
+            position: absolute;
+            background: var(--toss-white);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+            width: 280px;
+        }
+
+        .float-card:nth-child(1) { top: 0; left: 0; z-index: 3; }
+        .float-card:nth-child(2) { top: 100px; right: 0; z-index: 2; transform: scale(0.95); opacity: 0.9; }
+        .float-card:nth-child(3) { top: 200px; left: 20px; z-index: 1; transform: scale(0.9); opacity: 0.8; }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(49, 130, 246, 0.1);
+            color: var(--toss-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background-color: var(--toss-white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+        }
+
+        .review-quote {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            color: var(--toss-black);
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--toss-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .author-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: var(--toss-gray-light);
+        }
+
+        .contact-section {
+            padding: 120px 20px;
+            background-color: var(--toss-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-box {
+            width: 100%;
+            max-width: 560px;
+            background-color: var(--toss-bg-gray);
+            padding: 48px;
+            border-radius: 24px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--toss-gray-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid transparent;
+            background-color: var(--toss-white);
+            border-radius: 12px;
+            font-size: 16px;
+            color: var(--toss-black);
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--toss-blue);
+            box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: var(--toss-bg-gray);
+            padding: 60px 20px;
+            border-top: 1px solid var(--toss-border);
+            color: var(--toss-gray-light);
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 1040px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            font-weight: 600;
+            color: var(--toss-gray);
+        }
+
+        .footer-info p {
+            margin-bottom: 4px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 18px; }
+            .section { padding: 80px 20px; }
+            .section-inner, .section-inner.reverse {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+            .text-box h2 { font-size: 32px; }
+            .review-grid { grid-template-columns: 1fr; }
+            .contact-box { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <a href="https://ifh.cc/v-pRfvPx" target="_blank">
+                    <img src="https://i.ifh.cc/pRfvPx.png" border="0" alt="LUA Logo" style="height: 26px; display: block; width: auto;">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#about">전문가 소개</a>
+                <a href="#b2c">개인 보장설계</a>
+                <a href="#b2b">기업 리스크관리</a>
+                <a href="#review">고객 후기</a>
+            </nav>
+            <a href="#contact" class="btn btn-primary header-btn">무료 상담 신청</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="reveal">보험이 아닌,<br>당신의 인생을 설계합니다</h1>
+        <p class="reveal" style="transition-delay: 0.1s;">불확실한 미래를 대비하는 가장 현실적인 방법</p>
+        <div class="hero-buttons reveal" style="transition-delay: 0.2s;">
+            <a href="#contact" class="btn btn-primary">무료 보장분석 받기</a>
+            <a href="#contact" class="btn btn-secondary">상담 문의하기</a>
+        </div>
+    </section>
+
+    <section id="about" class="section bg-gray">
+        <div class="section-inner">
+            <div class="text-box reveal">
+                <h2>숫자로 증명하는<br>확실한 신뢰</h2>
+                <p>단순히 상품을 파는 것이 아니라 고객의 리스크를 줄입니다.<br>10년 이상의 경력과 1,300명의 고객이 증명하는<br>수석 컨설턴트의 꼼꼼한 관리를 경험해보세요.</p>
+            </div>
+            <div class="visual-box reveal" style="transition-delay: 0.2s;">
+                <div class="mockup-phone">
+                    <div class="mockup-header">컨설팅 지표</div>
+                    <div class="mockup-body">
+                        <div class="ui-card">
+                            <div class="ui-card-title">누적 상담 고객</div>
+                            <div class="ui-card-value text-blue">1,300+ 명</div>
+                        </div>
+                        <div class="ui-card">
+                            <div class="ui-card-title">13회차 계약 유지율</div>
+                            <div class="ui-card-value">95.4 %</div>
+                        </div>
+                        <div class="ui-card">
+                            <div class="ui-card-title">수상 이력</div>
+                            <div class="ui-card-value">
+                                <span>2025 연도대상</span>
+                                <span>🏆</span>
+                            </div>
+                        </div>
+                        <div class="ui-card">
+                            <div class="ui-card-title">우수인증 설계사</div>
+                            <div class="ui-card-value" style="font-size: 16px;">
+                                <span>'24 / '25 / '26</span>
+                                <span>🏅</span>
+                            </div>
+                        </div>
+                        <div class="ui-card">
+                            <div class="ui-card-title">명예의 전당</div>
+                            <div class="ui-card-value" style="color: #4b6bfb;">
+                                <span>블루리본 수상</span>
+                                <span>🎗️</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="b2c" class="section">
+        <div class="section-inner reverse">
+            <div class="text-box reveal">
+                <h2>내게 꼭 맞는<br>생애주기 보장 설계</h2>
+                <p>흩어져 있는 보험을 분석하고 불필요한 누수를 막습니다.<br>중복 가입된 갱신형 특약을 정리하고,<br>나와 가족을 위한 핵심 보장만 튼튼하게 채우세요.</p>
+            </div>
+            <div class="visual-box reveal" style="transition-delay: 0.2s;">
+                <div class="mockup-phone">
+                    <div class="mockup-header">보장 분석 리포트</div>
+                    <div class="mockup-body">
+                        <div class="ui-card" style="opacity: 0.6;">
+                            <div class="ui-card-title">리모델링 전 월 보험료</div>
+                            <div class="ui-card-value text-red">450,000 원</div>
+                        </div>
+                        <div style="text-align: center; margin: 10px 0; color: var(--toss-gray-light);">⬇ 불필요한 특약 정리</div>
+                        <div class="ui-card" style="border: 2px solid var(--toss-blue);">
+                            <div class="ui-card-title" style="color: var(--toss-blue);">리모델링 후 월 보험료</div>
+                            <div class="ui-card-value text-blue">440,000 원</div>
+                            <div style="font-size: 12px; color: var(--toss-gray); margin-top: 8px;">* 핵심 3대 보장은 오히려 증가</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="b2b" class="section bg-gray">
+        <div class="section-inner">
+            <div class="text-box reveal">
+                <h2>기업의 성장을 지키는<br>리스크 관리 솔루션</h2>
+                <p>임직원 단체보험부터 중대재해처벌법 대비 플랜까지.<br>산재 보상 외의 민사상 배상 리스크를 100% 방어하고<br>임직원 복지 만족도를 높이는 체계적인 시스템을 구축합니다.</p>
+            </div>
+            <div class="visual-box reveal" style="transition-delay: 0.2s;">
+                <div class="floating-cards">
+                    <div class="float-card">
+                        <div class="icon-circle">🏢</div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">임직원 단체보험</h3>
+                        <p style="font-size: 14px; color: var(--toss-gray);">근로자 재해 리스크 방어 및 의료비 지원</p>
+                    </div>
+                    <div class="float-card">
+                        <div class="icon-circle">⚖️</div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">배상책임 방어</h3>
+                        <p style="font-size: 14px; color: var(--toss-gray);">중대재해처벌법 완벽 대비 플랜</p>
+                    </div>
+                    <div class="float-card">
+                        <div class="icon-circle">💼</div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">CEO 퇴직 플랜</h3>
+                        <p style="font-size: 14px; color: var(--toss-gray);">정관 정비 및 합법적 절세 전략</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="review" class="section" style="flex-direction: column; align-items: center; padding-top: 140px;">
+        <h2 class="reveal" style="font-size: 42px; font-weight: 800; margin-bottom: 60px; text-align: center;">결과로 증명된 컨설팅</h2>
+        
+        <div class="review-grid">
+            <div class="review-card reveal">
+                <div class="review-quote">"무조건 좋다고 가입했던 보험들, 중복된 항목을 덜어내니 매월 나가는 보험료는 줄고 꼭 필요한 보장은 훨씬 좋아졌어요."</div>
+                <div class="review-author">
+                    <div class="author-avatar">👤</div>
+                    <div class="author-info">
+                        <h4>김지* 님 (42세)</h4>
+                        <p>보장 분석 및 리모델링 진행</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal" style="transition-delay: 0.1s;">
+                <div class="review-quote">"노무적 리스크가 걱정이었는데, 회사 상황에 딱 맞는 배상책임 솔루션을 제시해주셔서 임원진 걱정을 덜었습니다."</div>
+                <div class="review-author">
+                    <div class="author-avatar">🏢</div>
+                    <div class="author-info">
+                        <h4>이성* 대표 (제조업)</h4>
+                        <p>임직원 단체보험 컨설팅</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section bg-gray">
+        <h2 class="reveal" style="font-size: 42px; font-weight: 800; margin-bottom: 16px; text-align: center;">상담 문의하기</h2>
+        <p class="reveal" style="font-size: 18px; color: var(--toss-red); font-weight: 600; margin-bottom: 60px; text-align: center;">지금 점검하지 않으면, 미래의 비용과 리스크가 더 커집니다.</p>
+
+        <div class="contact-box reveal" style="text-align: center;">
+            <div style="width: 80px; height: 80px; background-color: var(--toss-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); overflow: hidden;">
+                <img src="https://i.ifh.cc/xPVl3X.jpg" alt="수석 컨설턴트 프로필" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+            </div>
+            <h3 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">박루아 수석 컨설턴트</h3>
+            <p style="font-size: 16px; color: var(--toss-gray); margin-bottom: 40px;">가장 빠르고 정확한 솔루션을 제안해 드립니다.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 400px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--toss-white); border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="font-size: 15px; color: var(--toss-gray); font-weight: 600;">연락처</span>
+                    <a href="tel:010-1234-5678" style="font-size: 18px; font-weight: 700; color: var(--toss-blue);">010-1234-5678</a>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--toss-white); border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="font-size: 15px; color: var(--toss-gray); font-weight: 600;">오픈채팅방</span>
+                    <a href="#" style="font-size: 18px; font-weight: 700; color: var(--toss-black);">@루아컨설팅</a>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--toss-white); border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="font-size: 15px; color: var(--toss-gray); font-weight: 600;">이메일</span>
+                    <a href="mailto:lua@testmail.com" style="font-size: 18px; font-weight: 700; color: var(--toss-black);">lua@testmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="#">개인정보처리방침</a>
+                <a href="#">서비스 이용약관</a>
+                <a href="#">블로그</a>
+            </div>
+            <div class="footer-info">
+                <p>LUA Consulting | 박루아 수석 컨설턴트</p>
+                <p>이메일: lua@testmail.com | 연락처: 010-1234-5678</p>
+                <p style="margin-top: 16px;">본 사이트의 모든 정보 및 콘텐츠는 참고용이며, 실제 계약은 개별 상품 설명서 및 약관을 따릅니다.</p>
+                <p style="margin-top: 24px;">© 2026 LUA Insurance Adjusting. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 토스 스타일의 스크롤 시 부드럽게 나타나는 페이드업(Fade-in-up) 애니메이션
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // 한 번 나타난 요소는 다시 감지하지 않음
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15, // 요소가 15% 보일 때 실행
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 네비게이션 스무스 스크롤 부착
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 60;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+  
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
